@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FirstcontainerApplication<firstcontainer>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.pp.firstcontainer.FirstcontainerApplication",
+            "projectName": "firstcontainer",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

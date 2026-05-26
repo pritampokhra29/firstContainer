@@ -1,0 +1,50 @@
+version: "3"
+services:
+  # Pod 1
+  pod1-servicea:
+    build:
+      context: .
+      dockerfile: DockerFile8080
+    container_name: pod1-servicea
+    expose:
+      - "8080"
+
+  pod1-serviceb:
+    build:
+      context: .
+      dockerfile: DockerFile8082
+    container_name: pod1-serviceb
+    expose:
+      - "8082"
+
+  # Pod 2
+  pod2-servicea:
+    build:
+      context: .
+      dockerfile: DockerFile8080
+    container_name: pod2-servicea
+    expose:
+      - "8080"
+
+  pod2-serviceb:
+    build:
+      context: .
+      dockerfile: DockerFile8082
+    container_name: pod2-serviceb
+    expose:
+      - "8082"
+
+  # Nginx load balancer
+  nginx:
+    image: nginx:latest
+    container_name: nginx-lb
+    ports:
+      - "2000:2000"   # External port for Service A
+      - "3000:3000"   # External port for Service B
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - pod1-servicea
+      - pod1-serviceb
+      - pod2-servicea
+      - pod2-serviceb
